@@ -1,0 +1,18 @@
+name: Port request
+description: Suggest a new editor, terminal or tool for Nebruma
+labels: ["port-request"]
+body:
+  - type: input
+    id: app
+    attributes:
+      label: Application name & URL
+      placeholder: e.g. Starship (https://starship.rs)
+    validations:
+      required: true
+  - type: textarea
+    id: format
+    attributes:
+      label: Theme format & distribution channel
+      description: Link to the application's theming documentation or community theme repo.
+    validations:
+      required: true

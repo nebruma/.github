@@ -1,0 +1,75 @@
+name: Port CI
+
+on:
+  workflow_call:
+    inputs:
+      runs-on:
+        type: string
+        default: ubuntu-latest
+      node-version:
+        type: string
+        default: "22"
+      install-python-pillow:
+        type: boolean
+        default: false
+      install-nvim:
+        type: boolean
+        default: false
+      install-vim:
+        type: boolean
+        default: false
+      install-xmllint:
+        type: boolean
+        default: false
+
+jobs:
+  build-and-verify:
+    runs-on: ${{ inputs.runs-on }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node-version }}
+
+      - name: Install Python Pillow
+        if: ${{ inputs.install-python-pillow }}
+        run: python3 -m pip install --quiet pillow
+
+      - name: Install Neovim
+        if: ${{ inputs.install-nvim }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq neovim
+
+      - name: Install Vim
+        if: ${{ inputs.install-vim }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq vim-nox
+
+      - name: Install xmllint
+        if: ${{ inputs.install-xmllint && inputs.runs-on == 'ubuntu-latest' }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxml2-utils
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build theme files
+        run: npm run build
+
+      - name: Run smoke tests
+        run: npm test
+
+      - name: Check for generated output drift
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::Generated theme files are out of sync with scripts/build.mjs. Run 'npm run build' and commit the output."
+            git status --short
+            git diff --stat
+            exit 1
+          fi

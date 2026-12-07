@@ -1,0 +1,17 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared Renovate preset for Nebruma ports — automatically opens bump PRs when @nebruma/palette publishes a new version.",
+  "extends": [
+    "config:recommended"
+  ],
+  "packageRules": [
+    {
+      "matchPackageNames": [
+        "@nebruma/palette"
+      ],
+      "groupName": "nebruma palette",
+      "automerge": false,
+      "prPriority": 10
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+name: Contrast or readability issue
+description: Report a colour pair that is hard to read or fails contrast rules
+labels: ["contrast"]
+body:
+  - type: dropdown
+    id: flavour
+    attributes:
+      label: Flavour
+      options:
+        - Nebruma Dark
+        - Nebruma Light
+        - Both
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Where does this appear?
+      placeholder: e.g. Diff deleted line in Neovim, search match in VS Code
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Foreground / background details & screenshot
+      description: Share the token/group name, hex values if known, and a screenshot.
+    validations:
+      required: true

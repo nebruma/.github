@@ -1,0 +1,33 @@
+name: Bug report
+description: Report an issue with a Nebruma port or generated theme file
+labels: ["bug"]
+body:
+  - type: input
+    id: platform
+    attributes:
+      label: Platform & version
+      placeholder: e.g. Neovim 0.11, VS Code 1.98, Ghostty 1.1
+    validations:
+      required: true
+  - type: dropdown
+    id: flavour
+    attributes:
+      label: Flavour
+      options:
+        - Nebruma Dark
+        - Nebruma Light
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the visual or functional bug. Include a screenshot if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What should this element look like according to the Nebruma palette roles?

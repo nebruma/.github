@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../assets/logo.svg" width="128" alt="Nebruma logo" />
+  <img src="https://raw.githubusercontent.com/nebruma/.github/main/assets/logo.svg" width="128" alt="Nebruma logo" />
 </p>
 
 <h1 align="center">Nebruma</h1>

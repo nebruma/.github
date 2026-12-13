@@ -65,6 +65,26 @@ jobs:
       - name: Run smoke tests
         run: npm test
 
+      - name: Ignore PNG compression differences
+        if: ${{ inputs.install-python-pillow }}
+        shell: python
+        run: |
+          import io
+          import os
+          import subprocess
+          from PIL import Image
+
+          # Pillow can encode the same pixels differently across platforms.
+          paths = subprocess.check_output(
+              ["git", "diff", "--name-only", "-z", "--diff-filter=M", "--", "*.png"]
+          )
+          for path in filter(None, os.fsdecode(paths).split("\0")):
+              original = subprocess.check_output(["git", "show", f":{path}"])
+              with Image.open(io.BytesIO(original)) as before, Image.open(path) as after:
+                  if before.mode == after.mode == "RGB" and before == after:
+                      print(f"Identical pixels in {path}")
+                      subprocess.run(["git", "restore", "--worktree", "--", path], check=True)
+
       - name: Check for generated output drift
         run: |
           if [ -n "$(git status --porcelain)" ]; then

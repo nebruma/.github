@@ -28,7 +28,11 @@ Every port is generated from one [`@nebruma/palette`](https://github.com/nebruma
 | [Emacs](https://github.com/nebruma/emacs) | [Warp](https://github.com/nebruma/warp) | [btop](https://github.com/nebruma/btop) |
 | [Helix](https://github.com/nebruma/helix) | [Terminal.app](https://github.com/nebruma/terminal-app) | [Obsidian](https://github.com/nebruma/obsidian) |
 | [Xcode](https://github.com/nebruma/xcode) | [tmux](https://github.com/nebruma/tmux) | [OpenCode](https://github.com/nebruma/opencode) |
-|  |  | [Claude Code](https://github.com/nebruma/claude-code) |
+| [Notepad++](https://github.com/nebruma/notepad-plus-plus) | [Hyper](https://github.com/nebruma/hyper) | [Claude Code](https://github.com/nebruma/claude-code) |
+|  |  | [Chrome](https://github.com/nebruma/chrome) |
+|  |  | [Slack](https://github.com/nebruma/slack) |
+|  |  | [Raycast](https://github.com/nebruma/raycast) |
+|  |  | [Monkeytype](https://github.com/nebruma/monkeytype) |
 
 ## Brand & extras
 
